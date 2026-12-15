@@ -2,7 +2,6 @@ from bs4 import BeautifulSoup
 import pandas
 import requests
 import datetime as dt
-import time
 
 import re
 
@@ -35,7 +34,7 @@ for page_num in range(1,6):
             Prices.append(None)
     print(Prices)
 
-  
+
 
     specifications = box.find_all("li", class_="DTBslk")
 
@@ -81,7 +80,7 @@ if page_num == 4:
         print(
             item.strip(),
             "| Parent:", item.parent.name,
-        ) 
+        )
 
 print("Product names:", len(Product_name))
 print("Prices:", len(Prices))
@@ -106,10 +105,10 @@ in which Gillingham competed in the Football League. After months of financial d
 Scally had purchased the club for a nominal fee and signed many new players. Gillingham began the season strongly
 with four consecutive wins. They finished in second place in the Third Division, gaining promotion to the
 Second Division. Gillingham reached the third round of the FA Cup, but were eliminated at the earliest stage of
-both the Football League Cup and the Football League Trophy. The team played 54 competitive matches, winning 
+both the Football League Cup and the Football League Trophy. The team played 54 competitive matches, winning
 24, drawing 20, and losing 10. Gillingham's top goalscorer was Leo Fortune-West. Goalkeeper Jim Stannard played
-the most games, being absent for only one of the team's matches. He kept 29 clean sheets and conceded only 20 
-goals. The highest attendance recorded at the club's home ground, Priestfield Stadium, was 10,595, for a game 
+the most games, being absent for only one of the team's matches. He kept 29 clean sheets and conceded only 20
+goals. The highest attendance recorded at the club's home ground, Priestfield Stadium, was 10,595, for a game
 against promotion rivals Preston North End.'''
 
 # match = re.search(pattern , text)
@@ -120,7 +119,7 @@ for match in matches:
     print(type(match.span()))
     print(text[match.span()[0]:match.span()[1]])
 
-d = datetime.date(2016,11,24)
+d = dt.date(2016,11,24)
 delta = dt.timedelta(
     days=50,
     seconds=27,
