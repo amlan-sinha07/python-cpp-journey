@@ -82,7 +82,7 @@ if page_num == 4:
             "| Parent:", item.parent.name,
         )
 
-print("Product names:", len(Product_name))
+print(  "Product names:", len(Product_name))
 print("Prices:", len(Prices))
 print("Reviews:", len(Reviews))
 
