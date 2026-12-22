@@ -1,3 +1,4 @@
+ HEAD
 import sqlite3
 
 print(sqlite3.sqlite_version)
@@ -28,14 +29,5 @@ cursor.execute("INSERT INTO purchases VALUES (23, 64 , 21.12)")
 
 cursor.execute("SELECT * FROM purchases")
 
-results_1 = cursor.fetchall()
-print(results_1)
-
-cursor.execute("UPDATE purchases SET total_cost = 3.67 WHERE purchase_id = 54")
-
-cursor.execute("DELETE FROM purchases WHERE purchase_id = 23")
-
-result_2 = cursor.fetchall()
-print(result_2)
-
-cursor.close()
+results = cursor.fetchall()
+print(results)
