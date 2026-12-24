@@ -188,3 +188,63 @@ if not df.empty:
 
 else:
     print("No products collected.")
+
+
+import sqlite3
+
+con = sqlite3.connect("data/Day81.db")
+cur = con.cursor()
+cur.execute("CREATE TABLE IF NOT EXISTS movie (title TEXT,year INTEGER,score FLOAT)")
+res = cur.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
+a_1 = res.fetchall()
+print(a_1)
+res_1 = cur.execute("""
+    INSERT INTO movie VALUES
+    ('spider man',2002,8.2),
+    ('iron man',2016,8.3)
+""")
+con.commit()
+res_2 = cur.execute("SELECT score FROM movie")
+res_3 = cur.fetchall()
+print(res_3)
+data = [
+    ("captain america",2017,8.1),
+    ("thor",2018,8.0),
+    ("venom",2019,8.1)
+]
+con.executemany("INSERT INTO movie VALUES(?,?,?)",data)
+con.commit()
+for i in cur.execute("SELECT * FROM movie ORDER BY year"):
+    print(i)
+
+
+
+cur = con.cursor()
+con.execute("""CREATE TABLE IF NOT EXISTS todo
+    (id INTEGER PRIMARY KEY ,
+    task TEXT,
+    date TEXT,
+    status TEXT)
+    """
+             )
+request = con.commit()
+request_2 = cur.execute(
+    "INSERT INTO todo",
+    "VALUES(1,'python','23-12-2026','ongoing')"
+)
+request = con.execute(
+    """
+    SELECT * FROM todo
+    """
+)
+con.commit()
+print("Row inserted : ",request.rowcount)
+print(request)
+request_1 = con.execute(
+    """
+    SELECT * FROM todo
+    """
+)
+request = request_1.fetchone()
+print(request)
+con.close()
